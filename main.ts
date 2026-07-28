@@ -519,14 +519,7 @@ class GoogleChatView extends ItemView {
       }
 
       const text = msg.text ?? msg.formattedText ?? "";
-      const body = bubble.createEl("div", { cls: "gc-msg-body" });
-      // Render basic markdown-ish formatting
-      body.innerHTML = text
-        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
-        .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
-        .replace(/\*(.*?)\*/g, "<em>$1</em>")
-        .replace(/`(.*?)`/g, "<code>$1</code>")
-        .replace(/\n/g, "<br>");
+      bubble.createEl("div", { cls: "gc-msg-body", text });
     }
 
     this.messagesEl.scrollTop = this.messagesEl.scrollHeight;
@@ -549,12 +542,7 @@ class GoogleChatView extends ItemView {
       meta.createEl("span", { cls: "gc-msg-sender", text: sender });
       meta.createEl("span", { cls: "gc-msg-time",   text: fmtTime(msg.createTime) });
       const text = msg.text ?? msg.formattedText ?? "";
-      bubble.createEl("div", { cls: "gc-msg-body" }).innerHTML = text
-        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
-        .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
-        .replace(/\*(.*?)\*/g, "<em>$1</em>")
-        .replace(/`(.*?)`/g, "<code>$1</code>")
-        .replace(/\n/g, "<br>");
+      bubble.createEl("div", { cls: "gc-msg-body", text });
     }
 
     if (wasAtBottom) this.messagesEl.scrollTop = this.messagesEl.scrollHeight;
@@ -668,8 +656,6 @@ class GChatSettingsTab extends PluginSettingTab {
   display() {
     const { containerEl } = this;
     containerEl.empty();
-    containerEl.createEl("h2", { text: "Google Chat" });
-
     containerEl.createEl("p", {
       cls: "gc-settings-note",
       text: "Create a project in Google Cloud Console, enable the Google Chat API and People API, create OAuth 2.0 credentials (Desktop app type), and paste the Client ID and Secret below.",

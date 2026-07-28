@@ -4,7 +4,8 @@ import builtins from "builtin-modules";
 
 const prod = process.argv[2] === "production";
 const context = await esbuild.context({
-  entryPoints: ["main.ts"],
+  absWorkingDir: process.cwd(),
+  entryPoints: ["./main.ts"],
   bundle: true,
   external: ["obsidian", "electron", ...builtins],
   format: "cjs",

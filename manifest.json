@@ -1,7 +1,7 @@
 {
-  "id": "obsidian-google-chat",
+  "id": "google-chat",
   "name": "Google Chat",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "minAppVersion": "1.4.0",
   "description": "Native Google Chat client — spaces, messages, and replies inside Obsidian.",
   "author": "perspective0labs",
